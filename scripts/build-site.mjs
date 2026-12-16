@@ -45,7 +45,15 @@ await mkdir(`${outputDir}/data`, {
   recursive: true,
 });
 for (const file of ["index.html", "404.html"]) {
-  const html = await readFile(file, "utf8");
+  let html = await readFile(file, "utf8");
+  if (feedback === "1") {
+    html = html.replace(/<body\b([^>]*)>/, (match, attributes) => {
+      const classAttribute = /\bclass=(['"])(.*?)\1/;
+      return classAttribute.test(attributes)
+        ? `<body${attributes.replace(classAttribute, (match, quote, classes) => `class=${quote}${classes} has-feedback${quote}`)}>`
+        : `<body${attributes} class="has-feedback">`;
+    });
+  }
   const head = [];
   if (deployEnv === "preview" || file === "404.html") {
     head.push('<meta name="robots" content="noindex" />');
@@ -102,6 +110,19 @@ await writeFile(
   ),
 );
 if (feedback === "0") {
+  // Preserve the production stylesheet's bytes before preview layout rules.
+  const stylePath = `${outputDir}/assets/style.css`;
+  try {
+    await writeFile(
+      stylePath,
+      (await readFile(stylePath, "utf8")).replace(
+        /\n\/\* Preview feedback layout start \*\/[\s\S]*?\/\* Preview feedback layout end \*\/\n/,
+        "",
+      ),
+    );
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
   for (const file of ["feedback.js", "feedback.css"]) {
     await rm(`${outputDir}/assets/${file}`, {
       force: true,

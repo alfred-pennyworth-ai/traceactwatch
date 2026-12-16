@@ -31,6 +31,7 @@ async function build(
     env: {
       ...process.env,
       DEPLOY_ENV: environment,
+      FEEDBACK: environment === "preview" ? "1" : "0",
       SITE_URL: url,
       PROD_URL: prodURL,
       GITHUB_SHA: "abcdef1234567890",
@@ -43,6 +44,28 @@ test("preview and prod metadata, feedback, sitemap, base URL, analytics and CNAM
   const productionDirectory = await build(testContext, "prod");
   const previewHTML = await read(join(previewDirectory, "index.html"));
   const productionHTML = await read(join(productionDirectory, "index.html"));
+  assert.match(previewHTML, /<body class="has-feedback">/);
+  assert.doesNotMatch(productionHTML, /has-feedback/);
+  const sourceCSS = await read("assets/style.css");
+  assert.equal(await read(join(previewDirectory, "assets/style.css")), sourceCSS);
+  assert.equal(
+    await read(join(productionDirectory, "assets/style.css")),
+    sourceCSS.slice(0, sourceCSS.indexOf("\n/* Preview feedback layout start */")),
+  );
+  assert.equal(
+    createHash("sha256")
+      .update(await readFile(join(productionDirectory, "assets/style.css")))
+      .digest("hex"),
+    "6ca601634945833f79351c6644269ed793f14ca0659a5cd1601c1bf61dcfe8e2",
+    "production CSS remains byte-identical to the pre-feedback layout",
+  );
+  assert.equal(
+    productionHTML
+      .replace('\n    <link rel="canonical" href="' + productionURL + '" />', "")
+      .replace('\n    <meta name="build-commit" content="abcdef123456" />', ""),
+    (await read("index.html")).replaceAll("%%SITE_URL%%", productionURL),
+    "production HTML only receives existing deployment metadata",
+  );
   assert.match(previewHTML, /name="robots" content="noindex"/);
   assert.ok(
     previewHTML.includes('rel="canonical" href="' + productionURL + '"'),
@@ -73,6 +96,10 @@ test("preview and prod metadata, feedback, sitemap, base URL, analytics and CNAM
         notFoundHTML.indexOf("assets/analytics.js"),
     );
     assert.match(notFoundHTML, /noindex/);
+    assert.equal(
+      notFoundHTML.includes('class="has-feedback"'),
+      buildDirectory === previewDirectory,
+    );
     assert.match(pageHTML, /href="assets\/favicon.svg"/);
     assert.match(notFoundHTML, /href="assets\/favicon.svg"/);
     assert.ok(JSON.parse(await read(join(buildDirectory, "data/run.json"))));

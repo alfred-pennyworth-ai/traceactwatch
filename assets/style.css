@@ -283,3 +283,33 @@ h2 {
     scroll-behavior: auto;
   }
 }
+
+/* Preview feedback layout start */
+/* Scroll page content in a viewport above the fixed feedback controls. */
+html:has(body.has-feedback) {
+  overflow: hidden;
+}
+body.has-feedback {
+  --feedback-strip: calc(72px + env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0 0 var(--feedback-strip);
+  overflow: auto;
+  scroll-padding-top: 100px;
+  scroll-padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+body.has-feedback::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--feedback-strip);
+  background: var(--ds-surface-2);
+  z-index: 9999;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.has-feedback {
+    scroll-behavior: auto;
+  }
+}
+/* Preview feedback layout end */
