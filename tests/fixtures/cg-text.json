@@ -1,0 +1,33 @@
+{
+    "pagination": {
+        "count": 1
+    },
+    "request": {
+        "billNumber": "11301",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/119/hr/11301?format=json",
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    },
+    "textVersions": [
+        {
+            "date": "2026-12-09T05:00:00Z",
+            "formats": [
+                {
+                    "type": "Formatted Text",
+                    "url": "https://www.congress.gov/119/bills/hr11301/BILLS-119hr11301ih.htm"
+                },
+                {
+                    "type": "PDF",
+                    "url": "https://www.congress.gov/119/bills/hr11301/BILLS-119hr11301ih.pdf"
+                },
+                {
+                    "type": "Formatted XML",
+                    "url": "https://www.congress.gov/119/bills/hr11301/BILLS-119hr11301ih.xml"
+                }
+            ],
+            "type": "Introduced in House"
+        }
+    ]
+}

@@ -1,0 +1,554 @@
+/* Shared tokens, typography and components. All asset paths stay relative. */
+/* Site accent. */
+:root {
+  --ds-accent: #1d4ed8;
+  --ds-accent-strong: #1e40af;
+  --ds-accent-soft: #eaf0ff;
+  --ds-accent-on-dark: #a7c4ff;
+}
+:root {
+  --ds-ink: #131111;
+  --ds-ink-2: #262626;
+  --ds-text: #3f3c3c;
+  --ds-muted: #5f5a5a;
+  --ds-faint: #5f5a5a;
+  --ds-line: #e6e3e3;
+  --ds-line-strong: #8a8585;
+  --ds-surface: #fff;
+  --ds-surface-2: #f7f5f5;
+  --ds-surface-3: #eceaea;
+  --ds-dark: #0e0d0d;
+  --ds-dark-2: #1a1818;
+  --ds-on-dark: #f7f5f5;
+  --ds-on-dark-muted: #c1bebe;
+  --ds-chart-1: #17b8a6;
+  --ds-chart-2: #2ebd59;
+  --ds-chart-3: #e94e9b;
+  --ds-chart-4: #e5534b;
+  --ds-chart-5: #f39c34;
+  --ds-chart-6: #9b6dff;
+  --ds-chart-7: #2d8cf0;
+  --ds-chart-grid: var(--ds-line);
+  --ds-chart-axis: var(--ds-muted);
+  --ds-font: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 36px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-section-sm: 56px;
+  --ds-section-md: 100px;
+  --ds-section-lg: 148px;
+  --ds-radius-sm: 8px;
+  --ds-radius: 16px;
+  --ds-radius-pill: 999px;
+  --ds-ease: cubic-bezier(.16,.84,.12,1);
+  --ds-dur: 1s;
+}
+/* Locally hosted variable font, licensed under OFL. */
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 var(--ds-font);
+  color: var(--ds-text);
+  background: var(--ds-surface-2);
+}
+a {
+  color: var(--ds-accent);
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--ds-accent-strong);
+}
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+h1,h2,h3 {
+  color: var(--ds-ink);
+  margin: 0 0 24px;
+}
+h1 {
+  font-size: clamp(40px,6vw,72px);
+  font-weight: 400;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+h2 {
+  font-size: clamp(30px,4vw,48px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+}
+h3 {
+  font-size: clamp(20px,2.2vw,28px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+p {
+  margin: 0 0 20px;
+}
+.ds-container {
+  max-width: 1200px;
+  margin: auto;
+  padding-inline: 24px;
+}
+.ds-topbar {
+  background: var(--ds-dark);
+  color: var(--ds-on-dark-muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 16px;
+}
+.ds-topbar a {
+  color: var(--ds-on-dark);
+}
+.ds-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffffff0;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ds-line);
+}
+.ds-header .ds-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 80px;
+}
+.ds-brand {
+  font-weight: 800;
+  color: var(--ds-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ds-header nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ds-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--ds-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.ds-header nav a:hover,.ds-header [aria-current=page] {
+  background: var(--ds-surface-3);
+}
+.ds-hero {
+  padding: 100px 24px 80px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 80%,var(--ds-accent-soft),transparent 70%),var(--ds-surface-2);
+}
+.ds-hero > * {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.ds-lead {
+  font-size: clamp(17px,1.6vw,22px);
+  line-height: 1.4;
+}
+.ds-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-accent);
+  margin-bottom: 16px;
+}
+.ds-muted {
+  color: var(--ds-muted);
+}
+.ds-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-block: 32px;
+}
+.ds-pill-stat {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 22px;
+  background: #ffffff99;
+  backdrop-filter: blur(12px);
+  border: 1px solid #50648238;
+  border-radius: 999px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ds-pill-stat:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ds-accent);
+}
+.ds-section {
+  padding-block: var(--ds-section-md);
+}
+.ds-section--band {
+  background: var(--ds-surface-2);
+}
+.ds-section--dark {
+  padding: 80px 24px;
+  text-align: center;
+  background: var(--ds-dark);
+  color: var(--ds-on-dark);
+}
+.ds-mega {
+  display: block;
+  font-size: clamp(72px,14vw,200px);
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -.04em;
+  color: var(--ds-accent-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+.ds-card,.ds-stat,.ds-chart {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  padding: 24px;
+}
+.ds-card--interactive {
+  transition: transform 180ms,border-color 180ms;
+}
+.ds-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--ds-line-strong);
+}
+.ds-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+.ds-stat {
+  font-variant-numeric: tabular-nums;
+}
+.ds-stat__value {
+  display: block;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--ds-ink);
+}
+.ds-stat__label,.ds-stat__note {
+  font-size: 14px;
+  color: var(--ds-muted);
+}
+.ds-btn {
+  font: inherit;
+  cursor: pointer;
+  display: inline-block;
+  background: var(--ds-accent);
+  color: white;
+  border: 1px solid transparent;
+  padding: 12px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  min-height: 44px;
+}
+.ds-btn:hover {
+  background: var(--ds-accent-strong);
+  color: white;
+}
+.ds-btn--ghost {
+  background: transparent;
+  color: var(--ds-ink);
+  border-color: var(--ds-line-strong);
+}
+.ds-chip,.ds-badge {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.ds-badge--warn {
+  border: 1px solid var(--ds-accent);
+}
+.ds-input,.ds-select {
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--ds-ink);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+}
+.ds-toggle {
+  display: inline-flex;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  padding: 4px;
+}
+.ds-toggle button {
+  cursor: pointer;
+  color: var(--ds-ink);
+  font: inherit;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 12px;
+  min-height: 44px;
+}
+.ds-toggle [aria-pressed=true] {
+  background: var(--ds-accent);
+  color: white;
+}
+.ds-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ds-axis {
+  fill: var(--ds-chart-axis);
+  font: 12px var(--ds-font);
+  font-variant-numeric: tabular-nums;
+}
+.ds-grid {
+  stroke: var(--ds-chart-grid);
+}
+/* Opt-in series preserve SVG presentation attributes on unclassified marks. */
+.ds-series-1 {
+  stroke: var(--ds-chart-1);
+}
+.ds-series-2 {
+  stroke: var(--ds-chart-2);
+}
+.ds-series-3 {
+  stroke: var(--ds-chart-3);
+}
+.ds-series-4 {
+  stroke: var(--ds-chart-4);
+}
+.ds-series-5 {
+  stroke: var(--ds-chart-5);
+}
+.ds-series-6 {
+  stroke: var(--ds-chart-6);
+}
+.ds-series-7 {
+  stroke: var(--ds-chart-7);
+}
+.ds-chart .ds-chart-reference {
+  stroke: var(--ds-ink-2);
+}
+.ds-tooltip {
+  background: var(--ds-dark-2);
+  color: var(--ds-on-dark);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+}
+.ds-table-wrap {
+  overflow-x: auto;
+}
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ds-table th,.ds-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--ds-line);
+}
+/* Headers intentionally scroll with the table; the page header stays sticky. */
+.ds-table th {
+  background: var(--ds-surface-2);
+}
+.ds-table .ds-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ds-footer {
+  padding: 48px 24px;
+  background: var(--ds-surface-3);
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+.ds-notice {
+  padding: 20px;
+  border-left: 3px solid var(--ds-accent);
+  background: var(--ds-accent-soft);
+  border-radius: 8px;
+}
+.ds-skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 30;
+  padding: 12px;
+  background: white;
+}
+.ds-skip:focus {
+  top: 8px;
+}
+/* Only JavaScript-prepared, offscreen content can be hidden. */
+html.ds-js [data-ds-reveal].ds-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.ds-revealing {
+  animation: ds-reveal var(--ds-dur) var(--ds-ease) both;
+}
+@keyframes ds-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media(max-width:650px) {
+  :root {
+    --ds-section-sm: 34px;
+    --ds-section-md: 60px;
+    --ds-section-lg: 90px;
+  }
+  .ds-container {
+    padding-inline: 16px;
+  }
+  .ds-header .ds-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-block: 12px;
+  }
+  .ds-header nav {
+    gap: 0;
+  }
+  .ds-header nav a {
+    padding: 8px 12px;
+  }
+  .ds-hero {
+    padding: 56px 16px;
+  }
+  .ds-card,.ds-chart {
+    padding: 20px;
+  }
+  .ds-pill-stat {
+    border-radius: 16px;
+  }
+  .ds-mega {
+    font-size: clamp(64px,17vw,110px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,*::before,*::after {
+    animation: none!important;
+    transition: none!important;
+  }
+  html.ds-js [data-ds-reveal].ds-pending,.ds-revealing {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+/* Two-column definition lists for summary label/value pairs. */
+.ds-dl {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 8px;
+}
+.ds-dl dt,.ds-dl dd {
+  margin: 0;
+}
+.ds-dl dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  html.ds-js [data-ds-reveal].ds-pending,.ds-revealing {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+}
+
+/* Dark-band overrides follow every base component rule.
+   Keep the light-surface list identical in all :not() exclusions below. */
+:where(.ds-section--dark) :is(h1,h2,h3):where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: inherit;
+}
+:where(.ds-section--dark) a:hover:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)),
+:where(.ds-section--dark) a:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-accent-on-dark);
+}
+:where(.ds-section--dark) :is(.ds-muted,.ds-stat__label,.ds-stat__note):where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-on-dark-muted);
+}
+:where(.ds-section--dark) .ds-eyebrow:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-accent-on-dark);
+}
+:where(.ds-section--dark) p:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-on-dark-muted);
+}
+/* Light surfaces retain their ordinary text palette inside a dark band.
+   The dark-context selectors exclude these surfaces and all their descendants. */
+:where(.ds-section--dark) :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice) {
+  color: var(--ds-text);
+}
+:where(.ds-section--dark) .ds-table {
+  background: var(--ds-surface);
+}
+:where(.ds-section--dark) .ds-card {
+  text-align: left;
+}
+:where(.ds-section--dark) :is(.ds-pill-stat,.ds-toggle,.ds-toggle button) {
+  color: var(--ds-ink);
+}
+:where(.ds-section--dark) .ds-toggle {
+  background: var(--ds-surface);
+}
+:where(.ds-section--dark) .ds-toggle [aria-pressed=true] {
+  background: var(--ds-accent);
+  color: white;
+}
+:where(.ds-section--dark) .ds-btn:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-on-dark);
+}
+:where(.ds-section--dark) .ds-btn--ghost:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  color: var(--ds-on-dark);
+}
+:where(.ds-section--dark) :focus-visible:where(:not(:is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle), :is(.ds-card,.ds-stat,.ds-chart,.ds-table,.ds-notice,.ds-pill-stat,.ds-toggle) *)) {
+  outline-color: var(--ds-accent-on-dark);
+}

@@ -1,0 +1,10 @@
+data/run.json
+_site/
+_prod/
+node_modules/
+
+.codex/
+.claude/
+.gemini/
+.agents/
+.gc/

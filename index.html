@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TRACE Act Watch — the bill, the models, the archives</title>
+    <meta
+      name="description"
+      content="Follow H.R. 11301, potentially covered open models, and their archive availability. Public sources, transparent limits."
+    />
+    <meta property="og:title" content="TRACE Act Watch" />
+    <meta
+      property="og:description"
+      content="H.R. 11301 · tracking the bill, the models, the archives"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%%SITE_URL%%" />
+    <meta property="og:image" content="%%SITE_URL%%assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/ds.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/ds.js"></script>
+    <script type="module" src="assets/app.js"></script>
+    <script src="assets/analytics.js"></script>
+  </head>
+  <body>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">
+      Data updated <span id="freshness">Unavailable</span> ·
+      <a href="#sources">Sources</a> <span id="warning"></span
+      ><span id="checked"></span>
+    </div>
+    <header class="ds-header">
+      <div class="ds-container">
+        <a class="brand" href="index.html"
+          >TRACE Act Watch<span class="brand-dot" aria-hidden="true">●</span></a
+        >
+        <nav aria-label="Main">
+          <a href="#bill">The bill</a><a href="#models">The models</a
+          ><a href="#archive">The archives</a
+          ><a href="#sources">Methodology ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="ds-hero ds-container hero">
+        <p class="ds-eyebrow">Public legislation / Open models</p>
+        <h1>Follow the bill.<br />Keep sight of the models.</h1>
+        <p class="ds-lead">
+          TRACE Act Watch tracks H.R. 11301, the open models it could affect,
+          and whether those models have an archive.
+        </p>
+        <div class="hero-bottom">
+          <div>
+            <p class="day" id="day">Unavailable</p>
+            <p class="ds-muted">
+              Calendar days since introduction · US Eastern · introduction is
+              day 0
+            </p>
+          </div>
+          <div>
+            <span class="ds-chip" id="stage">Status unavailable</span>
+            <p id="sponsor-line">Sponsor data unavailable.</p>
+            <p id="bill-title"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <a
+            class="ds-btn"
+            href="https://www.congress.gov/bill/119th-congress/house-bill/11301"
+            >Read the bill ↗</a
+          ><a
+            class="ds-btn ds-btn--ghost"
+            href="https://www.house.gov/representatives/find-your-representative"
+            >Find your representative ↗</a
+          >
+        </div>
+      </section>
+      <section class="ds-section ds-section--band" id="bill">
+        <div class="ds-container">
+          <p class="ds-eyebrow">01 / Legislative progress</p>
+          <h2>Where the bill stands</h2>
+          <div class="ds-card">
+            <ol id="stepper" class="stepper" aria-label="Bill progress"></ol>
+            <p id="committee">Committee: Unavailable</p>
+            <h3>Latest action</h3>
+            <p id="latest">Unavailable</p>
+            <details>
+              <summary>All actions & bill text</summary>
+              <ul id="actions-list"></ul>
+              <div id="text-links"></div>
+            </details>
+            <p id="bill-source" class="source"></p>
+          </div>
+          <h3>Sponsor & cosponsors</h3>
+          <div id="cosponsors" class="ds-stats"></div>
+          <div class="ds-card chart">
+            <h3>Cosponsors over time</h3>
+            <div id="cosponsor-chart">Unavailable</div>
+            <p id="chart-note" class="ds-muted"></p>
+          </div>
+        </div>
+      </section>
+      <section class="ds-section ds-container" id="models">
+        <p class="ds-eyebrow">02 / Open model watchlist</p>
+        <h2>Models in scope</h2>
+        <p class="scope-label">
+          Potentially covered — Commerce hasn't set the threshold yet
+        </p>
+        <p class="ds-notice">
+          The bill does not name companies or models. The organizations below
+          are tracked because they are China-based developers widely discussed
+          as likely 'foreign entities of concern'; whether any model is covered
+          depends on how Commerce applies the definition and the parameter
+          threshold it has not yet set.
+          <a
+            href="https://www.congress.gov/bill/119th-congress/house-bill/11301"
+            >Bill & definition ↗</a
+          >
+        </p>
+        <div class="ds-stats" id="model-stats"></div>
+        <p id="model-source" class="source"></p>
+        <div class="controls">
+          <label
+            >Family<select id="family">
+              <option value="">All families</option>
+            </select></label
+          ><label class="search"
+            >Search model ID<input
+              id="search"
+              type="search"
+              placeholder="Search model ID…"
+          /></label>
+        </div>
+        <p id="results" aria-live="polite"></p>
+        <div
+          class="table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="Tracked models table"
+        >
+          <table class="ds-table">
+            <caption>
+              Tracked models · downloads (30d, per Hugging Face)
+            </caption>
+            <thead>
+              <tr>
+                <th data-sort="id"><button type="button">Model ↕</button></th>
+                <th data-sort="family">
+                  <button type="button">Family ↕</button>
+                </th>
+                <th data-sort="downloads" aria-sort="descending">
+                  <button type="button">Downloads (30d) ↕</button>
+                </th>
+                <th data-sort="likes">
+                  <button type="button">Likes ↕</button>
+                </th>
+                <th data-sort="license">
+                  <button type="button">License ↕</button>
+                </th>
+                <th data-sort="last_modified">
+                  <button type="button">Last modified ↕</button>
+                </th>
+                <th data-sort="archived">
+                  <button type="button">Archive ↕</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="model-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="ds-section ds-section--dark" id="archive">
+        <div class="ds-container">
+          <p class="ds-eyebrow">03 / Preservation</p>
+          <h2>Open weights. An extra copy.</h2>
+          <p class="ds-lead">
+            An archive is a snapshot, not a promise of permanent availability.
+            Seeder health and the archived revision matter.
+          </p>
+          <div id="archive-stats" class="ds-stats"></div>
+          <div id="family-archives" class="family-archives"></div>
+          <p id="archive-source" class="source"></p>
+          <p>
+            Archive data by <a href="https://openface.co/">OpenFace</a> ·
+            <a href="https://github.com/openface-ai/openface"
+              >MIT-licensed project</a
+            >.
+          </p>
+        </div>
+      </section>
+      <section class="ds-section ds-container" id="week">
+        <p class="ds-eyebrow">04 / Recent changes</p>
+        <h2>This week</h2>
+        <p class="ds-muted">
+          The last seven days. Source dates are used where available; archive
+          changes are labelled by detection time.
+        </p>
+        <ul id="events" class="feed">
+          <li>Unavailable</li>
+        </ul>
+        <p id="events-source" class="source"></p>
+      </section>
+      <section class="ds-section ds-section--band">
+        <div class="ds-container">
+          <h2>What you can do</h2>
+          <div class="link-grid">
+            <a
+              class="ds-card"
+              href="https://www.house.gov/representatives/find-your-representative"
+              ><h3>Contact your representative ↗</h3>
+              <p>
+                Find your House representative using the official directory.
+              </p></a
+            ><a
+              class="ds-card"
+              href="https://www.congress.gov/bill/119th-congress/house-bill/11301"
+              ><h3>Read the bill ↗</h3>
+              <p>Check the original text and legislative record.</p></a
+            ><a
+              class="ds-card"
+              href="https://openintelligence.foundation/petition/"
+              ><h3>Read an open letter ↗</h3>
+              <p>
+                Context from the Open Intelligence Foundation: Protect Open
+                Models.
+              </p></a
+            ><a class="ds-card" href="https://openface.co/"
+              ><h3>Archive or seed ↗</h3>
+              <p>Explore OpenFace and its public preservation network.</p></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="ds-section ds-container" id="sources">
+        <p class="ds-eyebrow">Sources & methodology</p>
+        <h2>A watchlist, with limits.</h2>
+        <div class="method">
+          <article>
+            <h3>Legislation</h3>
+            <p>
+              <a href="https://api.congress.gov/"
+                >Congress.gov API — Library of Congress</a
+              >. We derive progress from introduction, committee referral,
+              chamber passage and enacted-law actions. Missing stages are never
+              inferred. Cosponsor counts exclude withdrawn members; the chart
+              uses sponsorship and withdrawal dates and is cross-checked with
+              saved daily history.
+            </p>
+            <p>
+              Section 2 links coverage to foreign entities of concern and models
+              derived from them. For foundation models, a Commerce parameter
+              threshold, designation, or declared offensive cyber / CBRN use
+              also applies. The bill names no companies or models. See the
+              <a
+                href="https://www.congress.gov/bill/119th-congress/house-bill/11301"
+                >bill record and text</a
+              >
+              for the full definition.
+            </p>
+          </article>
+          <article>
+            <h3>Models & archives</h3>
+            <p>
+              <a href="https://huggingface.co/docs/hub/api"
+                >Hugging Face Hub API</a
+              >. We track the union of each configured organization's
+              top-download models and releases created in the last seven days.
+              Downloads are Hugging Face's rolling 30-day counts; this is a
+              sample, not a complete inventory or a legal determination. License
+              labels come from Hub metadata and may be incomplete.
+            </p>
+            <p>
+              <a href="https://openface.co/">OpenFace (MIT)</a>. Model IDs are
+              joined without case sensitivity against its streamed catalog. “Not
+              archived” means no match in the latest successful catalog; it does
+              not rule out other archives. Organization totals include catalog
+              model and dataset repos. Global archive statistics cover the
+              entire OpenFace catalog.
+            </p>
+          </article>
+          <article>
+            <h3>Freshness & privacy</h3>
+            <p>
+              Refreshes are scheduled every six hours. Each source fails
+              independently: we retain the last good snapshot and label it
+              stale, or show Unavailable if none exists. Empty successful
+              responses remain distinct from failures. Archive changes use
+              detection time; other events use source dates. Events are retained
+              for 30 days.
+            </p>
+            <p>
+              We use PostHog for anonymous usage analytics. Preview builds offer
+              a feedback button that opens a GitHub issue draft.
+            </p>
+            <div id="source-status"></div>
+          </article>
+        </div>
+        <p>
+          Congress actions with the same date and text are counted once, even
+          when the API assigns different action codes.
+        </p>
+      </section>
+    </main>
+    <footer class="ds-footer">
+      <div class="ds-container">
+        <strong>TRACE Act Watch</strong>
+        <p>Public data, source links, transparent uncertainty.</p>
+        <p>
+          Not affiliated with Congress, Hugging Face or OpenFace. Not legal
+          advice.
+        </p>
+        <a href="https://github.com/alfred-pennyworth-ai/traceactwatch"
+          >Source code ↗</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+name: Refresh and deploy Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  PREVIEW_URL: ${{ vars.SITE_URL || 'https://alfred-pennyworth-ai.github.io/traceactwatch/' }}
+  PROD_URL: ${{ vars.PROD_SITE_URL || 'https://alfred-pennyworth-ai.github.io/traceactwatch-prod/' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Refresh and validate public data
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: |
+          if ! node scripts/refresh.mjs || ! node --test tests/*.test.mjs; then
+            echo 'Refresh failed validation; deploying previous good snapshots'
+            git checkout -- data/
+            node --test tests/*.test.mjs
+          fi
+      - name: Commit refreshed snapshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public data snapshots'
+            git pull --rebase
+            git push
+          fi
+      - name: Build preview and production
+        run: |
+          DEPLOY_ENV=preview FEEDBACK=1 SITE_URL="$PREVIEW_URL" PROD_URL="$PROD_URL" node scripts/build-site.mjs _site
+          DEPLOY_ENV=prod FEEDBACK=0 SITE_URL="$PROD_URL" PROD_URL="$PROD_URL" node scripts/build-site.mjs _prod
+          canonical=$(node -e 'console.log(new URL(process.env.PROD_URL).href.replace(/\/?$/, "/").replaceAll("&", "&amp;"))')
+          if grep -Eq 'feedback\.(js|css)' _prod/index.html; then
+            echo '::error::Production contains feedback assets'; exit 1
+          fi
+          if ! grep -Fq "<link rel=\"canonical\" href=\"$canonical\"" _prod/index.html; then
+            echo '::error::Production canonical is incorrect'; exit 1
+          fi
+          if ! grep -q 'name="robots" content="noindex"' _site/index.html; then
+            echo '::error::Preview noindex is missing'; exit 1
+          fi
+          if [ ! -f _prod/sitemap.xml ] || [ -f _site/sitemap.xml ]; then
+            echo '::error::Sitemap environment mismatch'; exit 1
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prod-site
+          path: _prod
+          include-hidden-files: true
+          retention-days: 3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
+  publish-prod:
+    permissions:
+      contents: read
+    needs: [build, deploy]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: traceactwatch-prod-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: prod-site
+          path: prod-build
+      - uses: actions/checkout@v7
+        with:
+          repository: alfred-pennyworth-ai/traceactwatch-prod
+          ssh-key: ${{ secrets.PROD_DEPLOY_KEY }}
+          path: prod-repo
+          ref: main
+      - name: Publish production files
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          mkdir -p prod-repo/site
+          rsync -a --delete prod-build/ prod-repo/site/
+          mkdir -p prod-repo/.github/workflows
+          cp deploy/prod-pages.yml prod-repo/.github/workflows/pages.yml
+          cd prod-repo
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site .github/workflows/pages.yml
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy traceactwatch@${GITHUB_SHA:0:12} ($EVENT_NAME)"
+            git push origin HEAD:main
+          fi
